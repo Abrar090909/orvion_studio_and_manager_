@@ -1,0 +1,690 @@
+/* ================= ROOT COLORS ================= */
+:root {
+  --bg: #050506;
+  --panel: #0b0b0d;
+  --muted: #9aa0a6;
+  --light: #f6f7f8;
+  --acc1: linear-gradient(90deg, #3ab0ff, #2ecb9b);
+  --acc2: linear-gradient(90deg, #ff7a5b, #ffb86b);
+  --acc3: linear-gradient(90deg, #a64bf4, #5ec3ff);
+}
+
+/* Base */
+html {
+  scroll-behavior: smooth;
+}
+body,
+html,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--light);
+  font-family: Inter, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ================= HEADER ================= */
+.landing-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  backdrop-filter: blur(4px);
+  background: rgba(8, 8, 10, 0.65);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+  z-index: 1200;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.landing-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 22px;
+}
+
+.landing-brand {
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--light);
+  letter-spacing: 0.2px;
+}
+
+/* NAV LINKS */
+.landing-nav-links {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.landing-nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 6px;
+  border-radius: 6px;
+  transition: transform 0.15s ease, color 0.18s;
+}
+
+.landing-nav-links a:hover {
+  transform: translateY(-4px);
+  color: #fff;
+}
+
+.landing-nav-links a.active {
+  color: #fff;
+  box-shadow: inset 0 -2px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+/* CTA */
+.landing-nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.landing-btn-gradient,
+.landing-btn-sub {
+  background: var(--acc1);
+  border-radius: 26px;
+  padding: 10px 16px;
+  color: #031119;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  background-size: 200% 200%;
+  transition: transform 0.12s ease, background-position 0.4s;
+}
+
+.landing-btn-gradient:hover {
+  transform: translateY(-3px);
+  background-position: 100% 0;
+}
+
+.landing-btn-outline,
+.landing-btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 9px 14px;
+  border-radius: 10px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s;
+}
+
+.landing-btn-outline:hover,
+.landing-btn-ghost:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.landing-link-signin {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.landing-link-signin:hover {
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* BURGER */
+.landing-burger {
+  display: none;
+  width: 38px;
+  height: 38px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.landing-burger span {
+  display: block;
+  height: 2px;
+  background: #fff;
+  margin: 5px 6px;
+  border-radius: 2px;
+}
+
+/* ================= HERO ================= */
+.landing-hero {
+  padding-top: 96px;
+  padding-bottom: 48px;
+  display: flex;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 20px auto;
+  align-items: center;
+}
+
+.landing-hero-left {
+  flex: 1;
+  padding: 30px 18px;
+}
+
+.landing-hero-title {
+  font-size: 3.2rem;
+  font-weight: 800;
+  margin: 0 0 12px;
+  color: #fff;
+}
+
+.landing-hero-sub {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.landing-hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.landing-hero-feats {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  color: var(--muted);
+  padding: 0;
+}
+
+/* IMAGE SECTION */
+.landing-hero-right {
+  width: 480px;
+  display: flex;
+  justify-content: center;
+}
+
+.landing-hero-image-wrap {
+  position: relative;
+  width: 420px;
+  height: 300px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+.landing-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* FLOATING BADGES */
+.landing-badge {
+  position: absolute;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  animation: floatBadge 4s ease-in-out infinite;
+  color: #000;
+}
+
+.landing-orange {
+  left: 16px;
+  top: 14px;
+  background: var(--acc2);
+}
+
+.landing-blue {
+  left: 12px;
+  top: 110px;
+  background: linear-gradient(90deg, #3ab0ff, #5ec3ff);
+}
+
+.landing-green {
+  right: 14px;
+  bottom: 16px;
+  background: linear-gradient(90deg, #2ecb9b, #9af3c8);
+}
+
+@keyframes floatBadge {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* ================= FEATURES ================= */
+.landing-features {
+  padding: 40px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.landing-feature-grid {
+  display: flex;
+  gap: 18px;
+}
+
+.landing-feature-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 30px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: transform 0.18s ease;
+}
+
+.landing-feature-card:hover {
+  transform: translateY(-4px);
+}
+
+.landing-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.landing-square-orange {
+  background: var(--acc2);
+}
+
+.landing-square-blue {
+  background: linear-gradient(90deg, #3ab0ff, #5ec3ff);
+}
+
+.landing-square-green {
+  background: linear-gradient(90deg, #2ecb9b, #5ef3c2);
+}
+
+/* ================= HOW ================= */
+.landing-how {
+  padding: 40px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.landing-how-steps {
+  display: flex;
+  gap: 18px;
+}
+
+.landing-step {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: transform 0.25s ease;
+}
+
+.landing-step:hover {
+  transform: translateY(-4px);
+}
+
+.landing-num {
+  width: 46px;
+  height: 46px;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* ================= PROJECT BANNER ================= */
+.landing-projects-hero {
+  padding: 40px 20px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.landing-projects-banner img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+/* ================= STATS ================= */
+.landing-stats {
+  padding: 60px 20px;
+  background: var(--bg);
+}
+
+.landing-stats-row {
+  display: flex;
+  gap: 100px;
+  justify-content: center;
+}
+
+.landing-stat-card {
+  background: #121212;
+  padding: 22px 36px;
+  border-radius: 14px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.landing-stat-num {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+/* ================= PROJECT GRID ================= */
+.landing-project-grid {
+  padding: 80px 0;
+  background: #050506;
+  display: flex;
+  justify-content: center;
+}
+
+.landing-project-grid-container {
+  max-width: 1200px;
+}
+
+.landing-project-grid-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.landing-project-card {
+  background: #141414;
+  border-radius: 14px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: 0.25s ease;
+}
+
+.landing-project-card:hover {
+  transform: translateY(-6px);
+}
+
+.landing-btn-card {
+  width: 100%;
+  padding: 10px 0;
+  border-radius: 10px;
+  border: none;
+  background: var(--acc1);
+  font-weight: 600;
+  color: #000;
+}
+
+/* ================= TESTIMONIALS ================= */
+.landing-testimonials {
+  background: #050506;
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.landing-testimonial-box {
+  max-width: 700px;
+  margin: 0 auto;
+  background: #141414;
+  padding: 40px 30px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.landing-testimonial-box::before {
+  content: "";
+  height: 5px;
+  width: 100%;
+  top: 0;
+  left: 0;
+  position: absolute;
+  background: var(--acc1);
+}
+
+/* PRICING */
+.pricing { text-align:center; padding:80px 20px; background:var(--bg); }
+.pricing-row { display:flex; justify-content:center; gap:28px; flex-wrap:wrap; max-width:1100px; margin:0 auto; align-items:stretch; }
+.price-card { background:#141414; border-radius:16px; border:1px solid rgba(255,255,255,0.06); padding:28px 22px; width:320px; box-shadow:0 6px 20px rgba(0,0,0,0.35); position:relative; transition:transform .25s, box-shadow .25s; display:flex; flex-direction:column; gap:10px; }
+.price-card.recommended { border-color: rgba(0,230,184,0.12); transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,0.55); }
+.price-top { font-weight:700; color:#ddd; }
+.price.large { font-size:2.2rem; font-weight:800; color:#00e6b8; margin-top:6px; }
+.price-sub { color:var(--muted); margin-bottom:8px; }
+.plan-bullets { list-style:disc; text-align:left; margin:12px 0 22px 18px; color:#cfcfcf; font-size:0.95rem; line-height:1.45; }
+.price-card .btn-outline { background:transparent; border:1px solid rgba(255,255,255,0.06); padding:10px 0; border-radius:10px; color:#fff; cursor:pointer; }
+.price-card .btn-gradient { background:var(--accent-grad); border:none; padding:10px 0; border-radius:10px; color:#051119; cursor:pointer; }
+.price-card button {
+  width: 100%;
+  padding: 12px 0;
+  border-radius: 10px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.price-card .btn-outline {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+.price-card .btn-gradient {
+  color: #031119;
+}
+/* When hovering ANY card, all cards rise slightly */
+.pricing-row:hover .price-card {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+}
+
+/* Stronger lift for the hovered one */
+.pricing-row .price-card:hover {
+  transform: translateY(-14px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.65);
+}
+.price-card button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+}
+/* Strong visible border for all pricing cards */
+.price-card {
+  border: 1px solid rgba(255,255,255,0.12);
+  background: #141414;
+  border-radius: 18px;
+  padding: 36px 26px;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+/* Recommended card gets a bolder glow */
+.price-card.recommended {
+  border: 1px solid rgba(0, 255, 200, 0.35);
+  background: #161616;
+}
+.price-card:hover {
+  border-color: rgba(0,255,200,0.40);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+.price-card button {
+  width: 100%;
+  padding: 12px 0;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+  text-align: center;
+}
+
+/* outline version */
+.price-card .btn-outline {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+/* gradient version */
+.price-card .btn-gradient {
+  background: linear-gradient(90deg,#00b4ff,#00e6b8);
+  border: none;
+  color: #000;
+}
+
+.price-card button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+}
+
+.price-card.recommended:hover {
+  transform: translateY(-20px) scale(1.06);
+  box-shadow: 0 22px 65px rgba(0, 255, 200, 0.22);
+}
+.price-card:hover {
+  transform: translateY(-10px);
+}
+
+/* ================= FAQ ================= */
+.landing-faq {
+  padding: 36px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.landing-faq-grid details {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+/* ================= FOOTER ================= */
+.landing-footer {
+  background: #0d1218;
+  padding: 48px 22px;
+}
+
+.landing-footer-inner {
+  display: flex;
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.landing-subscribe input {
+  background: #081018;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 12px;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.landing-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  margin-top: 20px;
+  padding-top: 20px;
+  text-align: center;
+}
+/* ================== FIXED PROJECT GRID ================== */
+.landing-project-grid {
+  width: 100%;
+  padding: 80px 0;
+  background: #050506;
+  display: flex;
+  justify-content: center;
+}
+
+.landing-project-grid-container {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+}
+
+.landing-project-grid-heading {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 70px;
+  color: #fff;
+}
+
+.landing-project-grid-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.landing-project-card {
+  background: #141414;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 24px 22px 28px;
+  color: #f1f1f1;
+  text-align: left;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.landing-project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.landing-muted {
+  color: #b0b0b0;
+  margin: 10px 0 18px;
+}
+
+.landing-card-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.landing-btn-card {
+  background: linear-gradient(90deg, #00b4ff, #00e6b8);
+  border: none;
+  padding: 10px 0;
+  width: 100%;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #000;
+  cursor: pointer;
+}
+
+/* MORE BUTTON */
+.landing-more-projects {
+  margin-top: 40px;
+}
+
+.landing-btn-more {
+  padding: 12px 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.landing-btn-more:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+}
+
+/* ================== FIX FLOAT ANIMATION ================== */
+@keyframes landingFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+.landing-float {
+  animation: landingFloat 6s ease-in-out infinite;
+}
+@keyframes landingFloatSlow {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+  100% { transform: translateY(0); }
+}
+
+.landing-float-slow {
+  animation: landingFloatSlow 4s ease-in-out infinite;
+}
+
+.landing-float:hover {
+  animation-play-state: paused;
+  transform: translateY(-10px);
+}
